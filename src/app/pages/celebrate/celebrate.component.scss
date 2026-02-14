@@ -1,0 +1,325 @@
+/* ---------- PAGE BACKGROUND ---------- */
+
+.celebrate-page {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #ffd6e7, #ff9ec4 60%, #ff7aa8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  animation: fadeIn 1.2s ease;
+}
+
+/* ---------- CENTER CONTENT ---------- */
+
+.center {
+  text-align: center;
+  z-index: 2;
+}
+
+/* ---------- KISS GIF ---------- */
+
+.kiss-gif {
+  width: 200px;
+  max-width: 65vw;
+
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.25));
+  animation: floatSoft 3.2s ease-in-out infinite;
+}
+
+/* gentle floating motion */
+@keyframes floatSoft {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* ---------- LOVE CARD ---------- */
+
+.love-card {
+  margin-top: 24px;
+  padding: 26px 30px;
+  border-radius: 20px;
+
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+
+  animation: fadeUp 1.4s ease forwards;
+}
+
+/* ---------- FINAL TEXT ---------- */
+
+/* ---------- FINAL MESSAGE ---------- */
+
+.final-text {
+  font-size: 20px;
+  color: #ffffff;
+  line-height: 1.7;
+  font-weight: 500;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- GLITTERING VALENTINE LINE ---------- */
+
+.valentine-text {
+  margin-top: 18px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+
+  /* animated romantic gradient for first part */
+  background: linear-gradient(90deg, #ff4d88, #ffd700, #ffffff, #ff4d88);
+  background-size: 200% auto;
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: glitter 3s linear infinite;
+}
+
+/* glowing permanent highlight for "my love" */
+.love-highlight {
+  -webkit-text-fill-color: #ff2e7a;
+  color: #ff2e7a;
+
+  text-shadow:
+    0 0 10px rgba(255, 46, 122, 0.8),
+    0 0 22px rgba(255, 46, 122, 0.6),
+    0 0 36px rgba(255, 182, 193, 0.6);
+
+  animation: lovePulse 2s ease-in-out infinite;
+}
+
+/* moving shine for first part */
+@keyframes glitter {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* soft heartbeat glow on "my love" */
+@keyframes lovePulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.06); }
+}
+
+
+/* moving shine */
+@keyframes glitter {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+
+/* moving shine effect */
+@keyframes glitter {
+
+  0%,
+  100% {
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.6));
+    transform: scale(1);
+  }
+
+  50% {
+    filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.9));
+    transform: scale(1.04);
+  }
+}
+
+
+/* ---------- FLOATING HEARTS ---------- */
+
+.hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hearts span {
+  position: absolute;
+  bottom: -20px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 18px;
+  animation: floatUp linear infinite;
+}
+
+/* spread hearts */
+.hearts span:nth-child(1) {
+  left: 5%;
+  animation-duration: 9s;
+}
+
+.hearts span:nth-child(2) {
+  left: 15%;
+  animation-duration: 11s;
+}
+
+.hearts span:nth-child(3) {
+  left: 25%;
+  animation-duration: 13s;
+}
+
+.hearts span:nth-child(4) {
+  left: 35%;
+  animation-duration: 10s;
+}
+
+.hearts span:nth-child(5) {
+  left: 45%;
+  animation-duration: 12s;
+}
+
+.hearts span:nth-child(6) {
+  left: 55%;
+  animation-duration: 14s;
+}
+
+.hearts span:nth-child(7) {
+  left: 65%;
+  animation-duration: 9.5s;
+}
+
+.hearts span:nth-child(8) {
+  left: 75%;
+  animation-duration: 11.5s;
+}
+
+.hearts span:nth-child(9) {
+  left: 85%;
+  animation-duration: 13.5s;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0);
+    opacity: 0.8;
+  }
+
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+/* ---------- GENERAL ANIMATIONS ---------- */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- SPARKLES CONTAINER ---------- */
+
+.sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* individual sparkle */
+.sparkles span {
+  position: absolute;
+  font-size: 14px;
+  opacity: 0;
+  animation: sparkleFall linear infinite;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.8));
+}
+
+/* random horizontal positions + timing */
+.sparkles span:nth-child(1) {
+  left: 5%;
+  animation-duration: 4s;
+  animation-delay: 0s;
+}
+
+.sparkles span:nth-child(2) {
+  left: 15%;
+  animation-duration: 5s;
+  animation-delay: .5s;
+}
+
+.sparkles span:nth-child(3) {
+  left: 25%;
+  animation-duration: 4.5s;
+  animation-delay: 1s;
+}
+
+.sparkles span:nth-child(4) {
+  left: 35%;
+  animation-duration: 5.5s;
+  animation-delay: .8s;
+}
+
+.sparkles span:nth-child(5) {
+  left: 45%;
+  animation-duration: 4.2s;
+  animation-delay: 1.2s;
+}
+
+.sparkles span:nth-child(6) {
+  left: 55%;
+  animation-duration: 5.8s;
+  animation-delay: .3s;
+}
+
+.sparkles span:nth-child(7) {
+  left: 65%;
+  animation-duration: 4.6s;
+  animation-delay: 1.5s;
+}
+
+.sparkles span:nth-child(8) {
+  left: 75%;
+  animation-duration: 5.2s;
+  animation-delay: .7s;
+}
+
+.sparkles span:nth-child(9) {
+  left: 85%;
+  animation-duration: 4.9s;
+  animation-delay: 1.1s;
+}
+
+/* sparkle falling animation */
+@keyframes sparkleFall {
+  0% {
+    transform: translateY(-20px) scale(0.6);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(140px) scale(1);
+    opacity: 0;
+  }
+}

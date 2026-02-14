@@ -1,0 +1,38 @@
+<div class="celebrate-page">
+
+  <!-- Floating hearts background -->
+  <div class="hearts">
+    <span *ngFor="let h of hearts">❤</span>
+  </div>
+
+  <!-- Center content -->
+  <div class="center">
+
+    <!-- Local kissing GIF -->
+    <img class="kiss-gif" src="assets/gif/kiss.gif" alt="kiss" />
+
+    <!-- Romantic message card -->
+    <div class="love-card" *ngIf="showMessage">
+      <p class="final-text">
+        You just made me the happiest person in the world 💖
+        <br /><br />
+        I promise to keep choosing you…
+        every single day of my life 🌸
+      </p>
+
+      <p class="valentine-text">
+        Happy Valentine’s Day, <span class="love-highlight"><strong>LOVE</strong> ❤️</span>
+      </p>
+
+
+      <!-- Sparkles -->
+      <div class="sparkles">
+        <span *ngFor="let s of [].constructor(18)">✨</span>
+      </div>
+    </div>
+
+
+
+  </div>
+
+</div>

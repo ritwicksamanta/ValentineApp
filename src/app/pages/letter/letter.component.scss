@@ -1,0 +1,341 @@
+/* ---------- REMOVE PAGE BACKGROUND ---------- */
+
+.letter-page {
+  min-height: 100vh;
+  background:#f7e9ec;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+
+/* ---------- REAL PAPER LOOK ---------- */
+/* ---------- TRANSLUCENT VINTAGE PAPER ---------- */
+
+.paper {
+  max-width: 640px;
+  width: 100%;
+  padding: 70px 64px;
+
+  /* translucent parchment */
+  background: rgba(255, 248, 225, 0.55);
+
+  /* soft blur like thin paper */
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+
+  border-radius: 12px;
+
+  /* subtle romantic glow instead of heavy shadow */
+  box-shadow:
+    0 18px 40px rgba(194, 24, 91, 0.18),
+    inset 0 0 40px rgba(120, 90, 40, 0.12);
+
+  position: relative;
+  animation: paperAppear 1.2s ease;
+}
+
+
+/* subtle aged vignette edges */
+.paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+
+  /* dreamy vignette */
+  background: radial-gradient(
+    circle at center,
+    transparent 65%,
+    rgba(194, 24, 91, 0.15) 100%
+  );
+
+  pointer-events: none;
+}
+
+
+/* ---------- HANDWRITTEN TEXT ---------- */
+
+.typed-text {
+  white-space: pre-line;
+  font-family: "Dancing Script", cursive;
+  font-size: 24px;
+  line-height: 2;
+  color: #3a3a3a;
+  position: relative;
+}
+/* ---------- BLINKING INK CURSOR ---------- */
+
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.2em;
+  margin-left: 4px;
+
+  background: #5a3b1a; /* ink color */
+
+  animation: blinkInk 1s steps(1) infinite;
+  vertical-align: bottom;
+}
+
+@keyframes blinkInk {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0; }
+}
+
+
+/* ---------- FEATHER THAT FEELS LIKE WRITING ---------- */
+
+.feather {
+  display: inline-block;
+  width: 42px;
+  height: 42px;
+  margin-left: 6px;
+
+  background: url("https://upload.wikimedia.org/wikipedia/commons/5/59/Quill_and_ink.svg")
+    no-repeat center / contain;
+
+  vertical-align: middle;
+
+  /* subtle continuous writing motion */
+  animation: featherMove 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes featherMove {
+  from { transform: translateY(-3px) rotate(-14deg); }
+  to   { transform: translateY(2px) rotate(-6deg); }
+}
+
+/* ---------- PROPOSAL ---------- */
+
+/* ---------- PROPOSAL MAGIC ---------- */
+
+.proposal {
+  margin-top: 70px;
+  text-align: center;
+  animation: fadeUp 1.6s ease forwards;
+}
+
+.proposal-text {
+  font-family: 'Great Vibes', cursive;
+  font-size: 42px;
+  color: #c2185b;
+  letter-spacing: 1px;
+  text-shadow: 0 4px 18px rgba(194, 24, 91, 0.25);
+}
+
+/* highlight "forever" */
+.forever {
+  color: #e91e63;
+  font-size: 48px;
+  text-shadow: 0 6px 22px rgba(233, 30, 99, 0.35);
+  animation: glowPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { text-shadow: 0 6px 22px rgba(233,30,99,0.35); }
+  50%      { text-shadow: 0 10px 32px rgba(233,30,99,0.6); }
+}
+
+
+/* ---------- YES BUTTON ---------- */
+/* ---------- BUTTON LAYOUT ---------- */
+
+.buttons {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+
+/* ---------- YES BUTTON ---------- */
+
+.yes-btn {
+  padding: 12px 34px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff7aa8, #e25577);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(226, 85, 119, 0.35);
+  transition: all .25s ease;
+}
+
+.yes-btn:hover {
+  transform: scale(1.08);
+}
+/* ---------- YES GROW EFFECT ---------- */
+
+.yes-btn.grow {
+  animation: yesGrow 0.8s ease forwards;
+}
+
+@keyframes yesGrow {
+  from {
+    transform: scale(1);
+    box-shadow: 0 10px 25px rgba(226, 85, 119, 0.35);
+  }
+  to {
+    transform: scale(1.35);
+    box-shadow: 0 18px 40px rgba(226, 85, 119, 0.55);
+  }
+}
+
+/* ---------- NO BUTTON (PLAYFUL) ---------- */
+
+.no-btn {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 999px;
+  background: #eee;
+  color: #555;
+  font-size: 15px;
+  cursor: pointer;
+
+  position: relative;
+  transition: transform 0.25s ease;
+}
+
+/* ---------- TRICKY MESSAGE ---------- */
+
+.tricky-msg {
+  margin-top: 16px;
+  font-size: 16px;
+  color: #c2185b;
+  font-style: italic;
+  animation: fadeUp 0.5s ease;
+}
+
+
+/* ---------- ANIMATIONS ---------- */
+
+@keyframes paperAppear {
+  from { opacity: 0; transform: translateY(40px) rotate(-2deg); }
+  to   { opacity: 1; transform: translateY(0) rotate(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- FLOATING HEARTS ---------- */
+
+.floating-hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.floating-hearts span {
+  position: absolute;
+  bottom: -20px;
+  font-size: 18px;
+  color: rgba(255, 105, 135, 0.5);
+  animation: floatHeart linear infinite;
+}
+
+/* spread hearts */
+.floating-hearts span:nth-child(1)  { left: 5%;  animation-duration: 9s; }
+.floating-hearts span:nth-child(2)  { left: 15%; animation-duration: 11s; }
+.floating-hearts span:nth-child(3)  { left: 25%; animation-duration: 13s; }
+.floating-hearts span:nth-child(4)  { left: 35%; animation-duration: 10s; }
+.floating-hearts span:nth-child(5)  { left: 45%; animation-duration: 12s; }
+.floating-hearts span:nth-child(6)  { left: 55%; animation-duration: 14s; }
+.floating-hearts span:nth-child(7)  { left: 65%; animation-duration: 9.5s; }
+.floating-hearts span:nth-child(8)  { left: 75%; animation-duration: 11.5s; }
+.floating-hearts span:nth-child(9)  { left: 85%; animation-duration: 13.5s; }
+
+@keyframes floatHeart {
+  from {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  to {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+/* ---------- BLAST OVERLAY ---------- */
+
+.blast {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* ---------- POPPERS SHOOT ---------- */
+
+.popper {
+  position: absolute;
+  top: 50%;
+  font-size: 42px;
+  opacity: 0;
+}
+
+.popper.left {
+  left: -60px;
+  animation: shootLeft 0.6s ease-out forwards;
+}
+
+.popper.right {
+  right: -60px;
+  animation: shootRight 0.6s ease-out forwards;
+}
+
+@keyframes shootLeft {
+  0%   { transform: translateX(0) scale(0.4); opacity: 0; }
+  60%  { transform: translateX(180px) scale(1.4); opacity: 1; }
+  100% { transform: translateX(220px) scale(1.6); opacity: 0; }
+}
+
+@keyframes shootRight {
+  0%   { transform: translateX(0) scale(0.4); opacity: 0; }
+  60%  { transform: translateX(-180px) scale(1.4); opacity: 1; }
+  100% { transform: translateX(-220px) scale(1.6); opacity: 0; }
+}
+
+/* ---------- CONFETTI EXPLOSION ---------- */
+
+.confetti {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  font-size: 18px;
+  opacity: 0;
+  animation: explode 1.2s ease-out forwards;
+}
+
+/* spread confetti in circle */
+.confetti:nth-child(3n)  { --x: 120px;  --y: -80px; }
+.confetti:nth-child(4n)  { --x: -130px; --y: -70px; }
+.confetti:nth-child(5n)  { --x: 90px;   --y: 110px; }
+.confetti:nth-child(6n)  { --x: -100px; --y: 120px; }
+.confetti:nth-child(7n)  { --x: 150px;  --y: 40px; }
+.confetti:nth-child(8n)  { --x: -140px; --y: 30px; }
+
+@keyframes explode {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0;
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1.4);
+    opacity: 0;
+  }
+}

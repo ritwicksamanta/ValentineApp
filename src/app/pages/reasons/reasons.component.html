@@ -1,0 +1,48 @@
+<div class="reasons-page">
+  <div class="hearts">
+  <span *ngFor="let h of [].constructor(20)"></span>
+</div>
+
+  <h2 class="title">Why I Love You</h2>
+
+  <div class="stack">
+
+    <!-- normal cards -->
+    <div
+      class="card"
+      *ngFor="let r of reasons; let i = index"
+      [class.active]="i === step"
+      [class.fade]="i === step - 1"
+    >
+      <h3>{{ r.title }}</h3>
+      <p>{{ r.text }}</p>
+    </div>
+
+    <!-- mystery card -->
+    <div class="card mystery" *ngIf="step === reasons.length">
+      <h3>Because it’s you…</h3>
+      <p>And maybe I don’t need any more reasons.</p>
+    </div>
+
+  </div>
+
+  <!-- popup -->
+  <div class="popup" *ngIf="popupVisible">
+    <div class="popup-box" [class.break]="popupBreaking">
+
+      <p class="typing">{{ displayedText }}</p>
+
+      <!-- particles -->
+      <span
+  class="particle"
+  *ngFor="let p of particles"
+  [style.--dx]="p.dx"
+  [style.--dy]="p.dy"
+  [style.animationDelay]="p.delay"
+></span>
+
+
+    </div>
+  </div>
+
+</div>

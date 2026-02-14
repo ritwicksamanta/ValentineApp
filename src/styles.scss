@@ -1,0 +1,17 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow-x: hidden;   /* prevent sideways scroll */
+  overflow-y: auto;     /* allow natural vertical scroll */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* shared centered section */
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+}

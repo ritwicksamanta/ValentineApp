@@ -1,0 +1,64 @@
+<div class="letter-page" (mousemove)="onMouseMove($event)">
+
+
+  <!-- Floating hearts background -->
+  <div class="floating-hearts">
+    <span *ngFor="let h of [].constructor(18)">❤</span>
+  </div>
+
+  <!-- Paper -->
+  <div class="paper">
+
+    <!-- Writing area -->
+    <div class="writing-area" #writingArea>
+  <p class="typed-text">
+    {{ displayedText }}
+    <span class="cursor" *ngIf="!showProposal"></span>
+  </p>
+</div>
+
+
+    <!-- Proposal -->
+    <div class="proposal" *ngIf="showProposal">
+
+      <p class="proposal-text">
+        Will you be mine… <span class="forever">forever?</span> 💖
+      </p>
+
+      <div class="buttons">
+
+        <button class="yes-btn" [class.grow]="yesGrow" (click)="onYes()">
+          Yes ❤️
+        </button>
+
+        <button *ngIf="!noGone" class="no-btn" (mouseenter)="jumpNo()" (touchstart)="jumpNo()"
+          (click)="preventNoClick($event)" [style.transform]="noTransform">
+          No 💔
+        </button>
+
+      </div>
+
+
+      <!-- playful message (NOW correctly placed) -->
+      <p class="tricky-msg" *ngIf="trickyMessage">
+        {{ trickyMessage }}
+      </p>
+
+    </div>
+
+  </div>
+</div>
+<!-- Celebration blast overlay -->
+<!-- POP BLAST -->
+<div class="blast" *ngIf="showBlast">
+
+  <!-- poppers -->
+  <div class="popper left">🎉</div>
+  <div class="popper right">🎉</div>
+
+  <!-- confetti explosion -->
+  <span class="confetti" *ngFor="let c of [].constructor(20)">✨</span>
+
+</div>
+
+
