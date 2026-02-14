@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-welcome',
@@ -10,4 +11,9 @@ import { Component } from '@angular/core';
 })
 export class WelcomeComponent {
   hearts=Array.from({length:24});
+  constructor(private router: Router) {}
+
+  startJourney() {
+    this.router.navigate(['/reasons']);
+  }
 }

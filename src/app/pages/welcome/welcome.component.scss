@@ -10,7 +10,7 @@
   text-align: center;
   padding: 24px;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
 }
 
 /* ---------- CENTER CONTENT ---------- */
@@ -138,3 +138,43 @@ h1 span {
   0%, 100% { box-shadow: 0 6px 18px rgba(226, 85, 119, 0.35); }
   50%      { box-shadow: 0 10px 26px rgba(226, 85, 119, 0.55); }
 }
+
+.start-btn {
+  margin-top: 28px;
+  padding: 14px 32px;
+  border: none;
+  border-radius: 999px;
+
+  font-family: 'Poppins', sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  color: #fff;
+
+  background: linear-gradient(135deg, #ff7aa8, #e25577);
+  box-shadow: 0 12px 28px rgba(226, 85, 119, 0.35);
+
+  cursor: pointer;
+  transition: transform 0.2s ease;
+
+  /* gentle bounce loop */
+  animation: softBounce 2s ease-in-out infinite;
+}
+
+/* stop bounce on hover/tap for better feel */
+.start-btn:hover,
+.start-btn:active {
+  animation: none;
+  transform: scale(1.05);
+}
+
+/* soft romantic bounce (not cartoonish) */
+@keyframes softBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+
