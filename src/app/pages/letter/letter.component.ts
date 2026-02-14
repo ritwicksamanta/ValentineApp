@@ -1,6 +1,7 @@
 import { Component, OnInit ,ElementRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { MusicService } from '../../services/music.service';
 
 
 @Component({
@@ -12,7 +13,7 @@ import { Router } from '@angular/router';
 })
 export class LetterComponent implements OnInit {
 
-  constructor(private router: Router) {}
+  constructor(private router: Router,private music:MusicService) {}
   @ViewChild('writingArea') writingArea!: ElementRef<HTMLDivElement>;
 
 
@@ -94,7 +95,7 @@ showBlast = false;
 onYes() {
   // show animation first
   this.showBlast = true;
-
+  this.music.play();
   // navigate after animation finishes
   setTimeout(() => {
     this.router.navigate(['/celebrate']);
